@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tesla sign-in code</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; }
+  code { display: block; word-break: break-all; background: #f3f3f3; padding: .75rem; border-radius: 6px; }
+  button { margin-top: .5rem; padding: .4rem .9rem; }
+</style>
+</head>
+<body>
+<h1>Tesla sign-in code</h1>
+<p id="msg">Copy the code below and run <b>tesla-stats auth-code &lt;code&gt;</b>. It works once, within a few minutes.</p>
+<code id="code"></code>
+<button id="copy" type="button">Copy code</button>
+<p>State: <span id="state"></span></p>
+<script>
+  // Shows the code from the address bar. Sends nothing anywhere.
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code"), err = p.get("error");
+  document.getElementById("state").textContent = p.get("state") || "(none)";
+  if (code) {
+    document.getElementById("code").textContent = code;
+  } else {
+    document.getElementById("msg").textContent = err ? "Tesla returned an error: " + err : "No code in this link.";
+    document.getElementById("copy").hidden = true;
+  }
+  document.getElementById("copy").onclick = function () { navigator.clipboard.writeText(code); };
+  history.replaceState(null, "", location.pathname); // drop the code from the address bar
+</script>
+</body>
+</html>
